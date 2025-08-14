@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test React Menu - Laboratorium</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- React & ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    
+    <style>
+        .logout-menu-container {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .dropdown-menu.show {
+            display: block;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            min-width: 200px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .quick-actions {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+        }
+        
+        .btn-outline-light:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .dropdown-item:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .dropdown-item.text-danger:hover {
+            background-color: #f8d7da;
+            color: #721c24 !important;
+        }
+        
+        .dropdown-item.text-info:hover {
+            background-color: #d1ecf1;
+            color: #0c5460 !important;
+        }
+        
+        .notification-container {
+            max-width: 350px;
+        }
+        
+        .notification-container .alert {
+            margin-bottom: 10px;
+            animation: slideInRight 0.3s ease-out;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- React Logout Menu Container -->
+    <div id="react-logout-menu" data-user-type="admin" data-user-name="Admin Test"></div>
+    
+    <!-- React Notifications Container -->
+    <div id="react-notifications"></div>
+
+    <!-- Main Content -->
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-header bg-primary text-white text-center">
+                        <h2><i class="fas fa-react me-2"></i>React Menu Test</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-success">
+                            <i class="fas fa-check-circle me-2"></i>
+                            <strong>React Components Loaded!</strong> Menu logout tersedia di bagian atas halaman.
+                        </div>
+                        
+                        <h4><i class="fas fa-bell me-2"></i>Test Notification System</h4>
+                        <p>Klik tombol di bawah untuk test React notification system:</p>
+                        
+                        <div class="btn-group mb-4">
+                            <button class="btn btn-success" onclick="showSuccess('Operasi berhasil!')">
+                                <i class="fas fa-check me-2"></i>Success
+                            </button>
+                            <button class="btn btn-danger" onclick="showError('Terjadi kesalahan!')">
+                                <i class="fas fa-times me-2"></i>Error
+                            </button>
+                            <button class="btn btn-info" onclick="showInfo('Informasi penting!')">
+                                <i class="fas fa-info me-2"></i>Info
+                            </button>
+                            <button class="btn btn-warning" onclick="showWarning('Peringatan!')">
+                                <i class="fas fa-exclamation me-2"></i>Warning
+                            </button>
+                        </div>
+                        
+                        <h4><i class="fas fa-user-circle me-2"></i>Test Logout Menu</h4>
+                        <p>Menu logout React di bagian atas halaman menampilkan:</p>
+                        <ul>
+                            <li><i class="fas fa-clock text-primary me-2"></i>Real-time clock</li>
+                            <li><i class="fas fa-user text-success me-2"></i>User information (Admin Test)</li>
+                            <li><i class="fas fa-cog text-warning me-2"></i>Quick actions bar</li>
+                            <li><i class="fas fa-sign-out-alt text-danger me-2"></i>Logout functionality</li>
+                        </ul>
+                        
+                        <div class="alert alert-info">
+                            <i class="fas fa-lightbulb me-2"></i>
+                            <strong>Tips:</strong> Klik pada "Admin Test" di pojok kanan atas untuk melihat dropdown menu!
+                        </div>
+                        
+                        <h4><i class="fas fa-link me-2"></i>Navigation Links</h4>
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+                            <a href="index_with_menu.php" class="btn btn-primary">
+                                <i class="fas fa-home me-2"></i>Home with React Menu
+                            </a>
+
+                            <a href="login.php" class="btn btn-warning">
+                                <i class="fas fa-sign-in-alt me-2"></i>Login Page
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- React Components -->
+    <script src="js/react-menu-simple.js"></script>
+    
+    <script>
+        // Global notification functions
+        window.showSuccess = function(message) {
+            if (window.showNotification) {
+                window.showNotification(message, 'success');
+            } else {
+                alert('Success: ' + message);
+            }
+        };
+        
+        window.showError = function(message) {
+            if (window.showNotification) {
+                window.showNotification(message, 'danger');
+            } else {
+                alert('Error: ' + message);
+            }
+        };
+        
+        window.showInfo = function(message) {
+            if (window.showNotification) {
+                window.showNotification(message, 'info');
+            } else {
+                alert('Info: ' + message);
+            }
+        };
+        
+        window.showWarning = function(message) {
+            if (window.showNotification) {
+                window.showNotification(message, 'warning');
+            } else {
+                alert('Warning: ' + message);
+            }
+        };
+        
+        // Show welcome message after page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(function() {
+                showInfo('React components berhasil dimuat! Test menu logout di atas.');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

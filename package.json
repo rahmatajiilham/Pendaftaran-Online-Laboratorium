@@ -1,0 +1,58 @@
+{
+  "name": "laboratorium-pemeriksaan-air",
+  "version": "1.0.0",
+  "description": "Aplikasi web untuk permintaan pemeriksaan pendaftaran online laboratorium",
+  "main": "index.php",
+  "scripts": {
+    "start": "php -S localhost:8000",
+    "dev": "php -S localhost:3000",
+    "test": "php -S localhost:8001",
+    "build": "echo 'No build process needed for PHP application'",
+    "serve": "php -S localhost:8000",
+    "server:windows": "start_server.bat",
+    "server:unix": "./start_server.sh"
+  },
+  "keywords": [
+    "php",
+    "mysql",
+    "bootstrap",
+    "react",
+    "laboratory",
+    "water-testing",
+    "online-registration"
+  ],
+  "author": "Laboratory Management System",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "engines": {
+    "php": ">=7.4.0",
+    "mysql": ">=5.7.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/laboratorium-pemeriksaan-air.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/laboratorium-pemeriksaan-air/issues"
+  },
+  "homepage": "https://github.com/your-username/laboratorium-pemeriksaan-air#readme",
+  "config": {
+    "php_version": ">=7.4",
+    "mysql_version": ">=5.7",
+    "default_port": 8000
+  },
+  "directories": {
+    "config": "config",
+    "uploads": "uploads",
+    "css": "css",
+    "js": "js",
+    "components": "components",
+    "includes": "includes"
+  }
+}
